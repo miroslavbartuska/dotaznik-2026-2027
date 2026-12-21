@@ -44,7 +44,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .grid2 .sm{font-size:14px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
 .scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.scale.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale.s5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .scale label,.chips label,.opts label{position:relative;cursor:pointer}
 .scale input,.chips input,.opts input{position:absolute;opacity:0;width:1px;height:1px}
 .scale span{display:grid;place-items:center;min-height:44px;border-radius:9px;background:var(--chip);font-weight:700;color:var(--h);border:1px solid transparent}
@@ -260,7 +260,7 @@ const PARTS=[
   {id:"a_nepovedlo",type:"multi",n:3,l:"3 věci, které se ti v roce 2026 nepovedly",h:"Bez obav, slouží to k tomu, abychom se v roce 2027 posunuli.",req:1},
   {id:"a_darilo",type:"chips",opts:AREAS,max:3,l:"Ve kterých oblastech se ti nejvíc dařilo?",h:"Vyber nejvýš 3. Pomůže mi to najít shody v týmu."},
   {id:"a_rezervy",type:"chips",opts:AREAS,max:3,l:"Kde vidíš největší rezervy?",h:"Vyber nejvýš 3."},
-  {id:"a_matice",type:"matrix",rows:MX,l:"Ohodnoť se v jednotlivých oblastech",h:"1 = výrazně pod očekáváním, 5 = výborné."},
+  {id:"a_matice",type:"matrix",rows:MX,l:"Ohodnoť se v jednotlivých oblastech",h:"0 = neřešil(a) jsem to, 1 = výrazně pod očekáváním, 5 = výborné."},
   {id:"a_brzdilo",type:"textarea",l:"Co tě v roce 2026 nejvíc brzdilo?"},
   {id:"a_pomohlo",type:"textarea",l:"Co ti ode mě nebo z týmu nejvíc pomohlo?"},
   {id:"a_poucenie",type:"textarea",l:"Co sis z roku 2026 nejvíc odnesl(a)? Co uděláš jinak?"}]},
@@ -301,7 +301,7 @@ function field(q){
  if(q.type=="chips")return `<div class="q" data-q="${q.id}" data-max="${q.max}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="chips" role="group" aria-labelledby="l-${q.id}">${q.opts.map((o,i)=>`<label><input type="checkbox" name="${q.id}" id="${q.id}-${i}" value="${o}"><span>${o}</span></label>`).join("")}</div><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiné, doplň slovy" placeholder="Jiné: doplň slovy" hidden><div class="cnt" id="c-${q.id}">Vybráno 0 z ${q.max}</div>${E}</div>`;
  if(q.type=="multi")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="stackf">${Array.from({length:q.n},(_,i)=>`<input type="text" id="${q.id}-${i+1}" aria-label="${q.l} ${i+1}" placeholder="${i+1}.">`).join("")}</div>${E}</div>`;
  if(q.type=="nums")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="grid2">${q.f.map(([id,l])=>`<label><span class="sm">${l}</span><input type="number" inputmode="numeric" min="0" step="1" id="${id}"></label>`).join("")}</div></div>`;
- if(q.type=="matrix")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="mx">${q.rows.map(([id,l])=>`<div class="row"><b id="l-${id}">${l}</b><div class="scale s5" role="radiogroup" aria-labelledby="l-${id}">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"><span>${v}</span></label>`).join("")}</div></div>`).join("")}</div></div>`;
+ if(q.type=="matrix")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="mx">${q.rows.map(([id,l])=>`<div class="row"><b id="l-${id}">${l}</b><div class="scale s5" role="radiogroup" aria-labelledby="l-${id}">${[0,1,2,3,4,5].map(v=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"><span>${v}</span></label>`).join("")}</div></div>`).join("")}</div></div>`;
 }
 $("f").innerHTML=PARTS.map(p=>`<section class="part"><div class="ph"><h2>${p.t}</h2><p>${p.s}</p></div>${p.q.map(field).join("")}</section>`).join("");
 
@@ -317,7 +317,7 @@ function collect(){
   else if(q.type=="chips")d[q.id]=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e=>e.value);
   else if(q.type=="multi")d[q.id]=Array.from({length:q.n},(_,i)=>$(`${q.id}-${i+1}`).value.trim());
   else if(q.type=="nums")for(const[id]of q.f){const v=$(id).value;d[id]=v===""?null:+v}
-  else if(q.type=="matrix")for(const[id]of q.rows)d[id]=+radio(id)||null;
+  else if(q.type=="matrix")for(const[id]of q.rows){const r=radio(id);d[id]=r===""?null:+r}
  }
  for(const q of QS)if(q.dep){const [k,vals]=q.dep,v=d[k],on=Array.isArray(v)?v.some(x=>vals.includes(x)):vals.includes(v);
   const el=document.querySelector(`[data-q="${q.id}"]`);if(el)el.hidden=!on;if(!on){d[q.id]=[];d[q.id+"_jine"]=""}}
@@ -340,7 +340,7 @@ const filled=(q,d)=>{
  if(q.type=="multi")return v.some(Boolean);
  if(q.type=="chips")return v.length>0;
  if(q.type=="nums")return q.f.some(([id])=>d[id]!=null);
- if(q.type=="matrix")return q.rows.some(([id])=>d[id]);
+ if(q.type=="matrix")return q.rows.some(([id])=>d[id]!=null);
  return !!v;
 };
 function upd(){
@@ -364,20 +364,20 @@ upd();
 
 const fmt=(q,d)=>{let v;
  if(q.type=="nums")v=q.f.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
- else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+ else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]===0?"neřešil(a)":d[id]??"–"}`).join("; ");
  else if(q.type=="multi")v=(d[q.id]||[]).filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join("\n");
  else if(Array.isArray(d[q.id]))v=d[q.id].filter(x=>x&&x!="Jiné").join(", ");
  else v=d[q.id]??"";
  if(d[q.id+"_jine"])v+=(v?", ":"")+"Jiné: "+d[q.id+"_jine"];
  return String(v)};
-const rowsOf=d=>{const r=[];for(const q of QS){if(q.type=="nums")for(const[id,l]of q.f)r.push([l+" 2027",d[id]??""]);else if(q.type=="matrix")for(const[id,l]of q.rows)r.push(["Sebehodnocení: "+l,d[id]??""]);else r.push([q.l,fmt(q,d)])}return r};
+const rowsOf=d=>{const r=[];for(const q of QS){if(q.type=="nums")for(const[id,l]of q.f)r.push([l+" 2027",d[id]??""]);else if(q.type=="matrix")for(const[id,l]of q.rows)r.push(["Sebehodnocení: "+l,d[id]===0?"neřešil(a)":d[id]??""]);else r.push([q.l,fmt(q,d)])}return r};
 const SHEET_URL="https://script.google.com/macros/s/AKfycbzyugQzrUa7SPNrdqXLdYzoK3HChY8jbtQDW2aBeLzajQjEt3gXwWZM-JRrkr_OdIWfRQ/exec";
 function asText(d,plain){
  const L=[];
  for(const p of PARTS){L.push("== "+p.t+" ==");
   for(const q of p.q){let v;
    if(q.type=="nums")v=q.f.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
-   else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+   else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]===0?"neřešil(a)":d[id]??"–"}`).join("; ");
    else if(Array.isArray(d[q.id]))v=d[q.id].filter(Boolean).join(" | ");
    else v=d[q.id]??"";
    if(d[q.id+"_jine"])v+=" (jiné: "+d[q.id+"_jine"]+")";
@@ -546,7 +546,7 @@ function renderSum(){
  const tools=`<div class="tools"><button class="sec" type="button" id="b-all">Zkopírovat všechny odpovědi</button><button class="sec" type="button" id="b-imp">Vložit odpovědi poslané e-mailem</button><span id="all-ok" style="align-self:center"></span></div>
  <div class="card" id="imp" style="display:none"><h3>Vložit odpovědi</h3><p>Vlož celý text, který ti manažer poslal (včetně řádku ---DATA--- a za ním).</p><textarea id="imp-t" aria-label="Text odpovědí"></textarea><p style="margin-top:10px"><button class="pri" type="button" id="b-imp-ok">Uložit do přehledu</button> <span id="imp-m"></span></p></div>`;
  if(!n){P.innerHTML=`<div class="ph"><h2>Přehled odpovědí</h2><p>Zatím nikdo neodeslal</p></div>${tools}<div class="card"><p class="empty">Jakmile manažeři dotazník odešlou, uvidíš tady shody v prioritách, cílech a plánech.</p></div>`;bindTools();return}
- const mx=MX.map(([id,l])=>({l,v:avg(ANS.map(a=>a[id]))}));
+ const mx=MX.map(([id,l])=>({l,v:avg(ANS.map(a=>a[id]||null))}));
  const sp={};for(const a of ANS)if(a.a_splnen)sp[a.a_splnen]=(sp[a.a_splnen]||0)+1;
  P.innerHTML=`<div class="ph"><h2>Přehled odpovědí</h2><p>${n} ${n==1?"odpověď":n<5?"odpovědi":"odpovědí"}</p></div>${tools}
  <div class="kpis">
@@ -566,7 +566,7 @@ function renderSum(){
  </div>
  <div class="two">
   <div class="card"><h3>Jakou formu podpory chtějí</h3><p>Jak jim můžu nejlíp pomoct.</p>${bars("b_potrebuji",NEEDS)}</div>
-  <div class="card"><h3>Sebehodnocení 2026</h3><p>Průměr na škále 1 až 5.</p>${mx.map(m=>`<div class="br"><div class="t">${m.l}</div><div class="w"><i style="width:${m.v?20*m.v:0}%"></i></div><div class="n">${f1(m.v)}</div></div>`).join("")}</div>
+  <div class="card"><h3>Sebehodnocení 2026</h3><p>Průměr na škále 1 až 5, odpovědi 0 (neřešil jsem to) se nepočítají.</p>${mx.map(m=>`<div class="br"><div class="t">${m.l}</div><div class="w"><i style="width:${m.v?20*m.v:0}%"></i></div><div class="n">${f1(m.v)}</div></div>`).join("")}</div>
  </div>
  <div class="card"><h3>Číselné cíle na 2027</h3><p>Týmové BJ se mezi vedoucími překrývají, proto je nesčítám.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Jméno</th><th>Pozice</th><th>Vlastní BJ</th><th>Týmové BJ</th><th>Smlouvy</th><th>Noví spolupr.</th><th>Lidí v týmu</th><th>Jistota</th></tr></thead><tbody>
