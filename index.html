@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zhodnocení 2026 a plán 2027</title>
+<meta name="claude:search" content="Dotazník pro manažery týmu: zhodnocení uplynulého roku 2026 a plán na rok 2027. Vyplňuje se hodnocení, úspěchy, rezervy, priority, číselné cíle a podpora, kterou potřebují. Vlastník vidí přehled shod v prioritách a cílech napříč odpověďmi. Tmavě modrá hlavička, bílé karty, oranžové akcenty, podobné ročnímu hodnoticímu formuláři.">
+<link rel="stylesheet" href="fonty.css">
+<style>
+:root{color-scheme:light dark;--navy:#192356;--blue:#3D97D3;--or:#E07B2C;
+--bg:light-dark(#f3f5fa,#0c1130);--card:light-dark(#fff,#151c45);--ink:light-dark(#141a33,#e9ecf7);--mute:light-dark(#5b6378,#a7aecb);
+--line:light-dark(#dfe3ee,#2a3466);--chip:light-dark(#eef3fb,#1d2654);--h:light-dark(#1B2A5E,#dfe6ff);--soft:light-dark(#FDEBDD,#3a2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+header{background:var(--navy);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:14px;padding:22px 0 0}
+.top img{height:44px;width:auto}
+.hero{padding:34px 0 40px;display:grid;gap:14px}
+h1{font-size:clamp(32px,5.4vw,50px);font-weight:700;line-height:1.05}
+.sub{color:var(--blue);font-family:'IBM Plex Serif',serif;font-style:italic;font-weight:600;font-size:clamp(19px,2.6vw,24px)}
+.intro{max-width:62ch;color:#d6dcf1;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:#fff;font-weight:600;font-size:15px}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:1px}
+nav.tabs{display:none;gap:4px;padding-top:6px}
+nav.tabs.on{display:flex}
+nav.tabs button{background:none;border:0;color:#c9d1e8;font:600 16px 'IBM Plex Sans';padding:12px 18px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--h)}
+main{padding:28px 0 40px}
+section.part{margin-bottom:34px}
+.ph{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px;flex-wrap:wrap}
+.ph h2{font-size:clamp(26px,3.6vw,34px);color:var(--h)}
+.ph p{margin:0;color:var(--blue);font-weight:600}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;margin-bottom:14px}
+.q>label,.q>.lab{display:block;font-weight:700;font-size:17px;color:var(--h);margin-bottom:4px}
+.q .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+input[type=text],input[type=number],textarea,select{width:100%;font:16px 'IBM Plex Sans',sans-serif;color:var(--ink);background:light-dark(#fff,#0f1538);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.chips label:has(input:focus-visible),.scale label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.stackf{display:grid;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.grid2 .sm{font-size:14px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.scale.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale label,.chips label,.opts label{position:relative;cursor:pointer}
+.scale input,.chips input,.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:grid;place-items:center;min-height:44px;border-radius:9px;background:var(--chip);font-weight:700;color:var(--h);border:1px solid transparent}
+.scale input:checked+span{background:var(--navy);color:#fff}
+:root[data-theme=dark] .scale input:checked+span{background:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scale input:checked+span{background:var(--blue)}}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.chips,.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chips span,.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:15px}
+.chips input:checked+span,.opts input:checked+span{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+.jine{margin-top:10px}
+.cnt{font-size:13px;color:var(--mute);margin-top:8px}
+.cnt.full{color:var(--or);font-weight:600}
+.mx{display:grid;gap:10px}
+.mx .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center}
+.mx .row b{font-weight:600}
+@media(max-width:560px){.mx .row{grid-template-columns:1fr}}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(10,20,60,.08);z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:140px}
+.prog i{display:block;height:8px;border-radius:9px;background:var(--chip);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.prog small{color:var(--mute);font-size:13px}
+button.pri,button.sec{font:700 16px 'IBM Plex Sans';min-height:46px;padding:10px 22px;border-radius:10px;cursor:pointer;border:0}
+button.pri{background:var(--or);color:#fff}
+button.sec{background:var(--chip);color:var(--h);border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:wait}
+.msg{border-radius:14px;padding:18px 20px;margin:0 0 18px;display:none}
+.msg.on{display:block}
+.msg.ok{background:light-dark(#e4f0fa,#14305a);border:1px solid var(--blue)}
+.msg.warn{background:var(--soft);border:1px solid var(--or)}
+.msg h3{font-size:20px;color:var(--h);margin-bottom:6px}
+.msg p{margin:0 0 10px}
+.msg textarea{min-height:120px;font-size:13px}
+.err{color:#C8323A;font-weight:600;font-size:14px;margin-top:6px;display:none}
+.q.bad{border-color:#C8323A}.q.bad .err{display:block}
+footer{background:var(--navy);padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:22px;width:auto;max-width:100%}
+footer small{color:#c9d1e8}
+/* přehled */
+#prehled{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:36px;line-height:1.1}
+.kpi span{color:#c9d1e8;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h3{font-size:21px;color:var(--h);margin-bottom:4px}
+.card>p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.br{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 34px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.br:last-child{border:0}
+.br .t{font-weight:600;font-size:15px}
+.br .n{font-weight:700;text-align:right;color:var(--h)}
+.br .w{display:grid;gap:3px}
+.br .w i{display:block;height:12px;border-radius:6px;background:var(--blue)}
+.br.top3 .w i{background:var(--or)}
+.br .who{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.br{grid-template-columns:minmax(0,1fr) 34px}.br .w{grid-column:1/-1;grid-row:2}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ans{border-left:3px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0}
+.ans b{display:block;font-size:13px;color:var(--mute)}
+details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18px;min-height:30px}
+.empty{color:var(--mute);font-style:italic}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+#vysledek h2{font-size:clamp(28px,4vw,38px);color:var(--h);margin:6px 0 6px}
+#vysledek .lead{color:var(--mute);margin:0 0 20px}
+.send{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin:0 0 22px}
+.send h3{font-size:24px;margin:0 0 6px}
+.send p{color:#d6dcf1;margin:0 0 14px}
+.send .btns{display:flex;flex-wrap:wrap;gap:10px}
+.send a,.send button{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:10px;font:700 16px 'IBM Plex Sans';text-decoration:none;cursor:pointer;border:0}
+.send a.g{background:var(--or);color:#fff}
+.send a.m,.send button{background:#fff;color:#192356}
+.send small{display:block;margin-top:12px;color:#c9d1e8;font-size:14px}
+.send small b{color:#fff;user-select:all}
+.g26{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--navy);border-radius:14px;padding:14px 18px;margin-bottom:14px;background:var(--card)}
+.g26 span{color:var(--blue);font-weight:700;font-size:14px}
+.g26 p{margin:0;flex:1;min-width:200px;font-weight:700;font-size:18px;color:var(--h)}
+.g26 b{background:var(--soft);color:var(--or);border-radius:99px;padding:4px 12px;font-size:14px}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+.lists .card{margin:0;border-top:4px solid var(--blue)}.lists .card.o{border-top-color:var(--or)}
+.lists ol{margin:0;padding-left:20px}.lists li{margin:5px 0}
+.gl{display:grid;gap:8px;margin:0 0 14px}
+.gl div{display:flex;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;font-weight:600;font-size:17px}
+.gl i{font-style:normal;color:var(--or);font-weight:700;font-size:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--chip);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--h)}
+.back{margin:8px 0 0}
+
+#rep{position:fixed;left:-12000px;top:0}
+.rp{width:794px;background:#fff;color:#141a33;font:14px/1.45 'IBM Plex Sans',sans-serif;color-scheme:light}
+.rp *{box-sizing:border-box}
+.rp .hd{background:#192356;color:#fff;padding:40px 56px 34px;display:flex;gap:32px;align-items:center}
+.rp .hd img{height:72px}
+.rp .kick{color:#3D97D3;font-family:'IBM Plex Serif',serif;font-style:italic;font-weight:600;font-size:17px}
+.rp h1{margin:4px 0 0;font-size:36px;line-height:1.05;color:#fff}
+.rp .pos{margin-top:8px;display:inline-block;background:#E07B2C;color:#fff;font-weight:700;padding:3px 14px;border-radius:99px;font-size:13px}
+.rp .in{padding:26px 56px 10px}
+.rp .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.rp .ks.n4{grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.rp .k{border:1px solid #dfe3ee;border-radius:14px;padding:12px 16px}
+.rp .k b{display:block;font-size:28px;color:#1B2A5E;line-height:1.15}.rp .ks.n4 .k b{font-size:20px}
+.rp .k small{font-size:14px;color:#9AA3B2;margin-left:3px}
+.rp .k span{color:#5b6378;font-size:12px}.rp .k.o b{color:#E07B2C}
+.rp h2{font-size:26px;color:#1B2A5E;margin:6px 0 14px}
+.rp h3{margin:0 0 8px;font-size:16px;color:#1B2A5E}
+.rp h4{margin:16px 0 8px;font-size:14px;color:#3D97D3}
+.rp .g26{display:flex;align-items:center;gap:18px;border:2px solid #192356;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.rp .g26 span{color:#3D97D3;font-weight:700;font-size:12px;width:96px;flex:none}
+.rp .g26 p{margin:0;flex:1;font-size:17px;font-weight:700;color:#1B2A5E}
+.rp .g26 b{background:#FDEBDD;color:#B95A12;border-radius:99px;padding:3px 12px;font-size:12px}
+.rp .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rp .bx{border-radius:14px;padding:16px 18px;background:#f3f5fa;border-top:5px solid #3D97D3}
+.rp .bx.o{border-top-color:#E07B2C}.rp .bx.s{background:#FDEBDD;border-top-color:#E07B2C;margin-top:18px}
+.rp ol{margin:0;padding-left:20px}.rp li{margin:4px 0}
+.rp .tg{display:flex;flex-wrap:wrap;gap:6px}
+.rp .tg span{background:#E4F0FA;color:#1B2A5E;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600}
+.rp .bx.s .tg{margin-top:10px}.rp .bx.s .tg span{background:#fff}
+.rp .gl{display:grid;gap:10px}
+.rp .gl div{display:flex;gap:16px;align-items:center;background:#192356;color:#fff;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:600}
+.rp .gl i{font-style:normal;font-weight:700;font-size:24px;color:#E07B2C;width:26px;text-align:center}
+.rp .tx{margin:0}.rp .em{color:#9AA3B2;font-style:italic;margin:0}
+.rp .ft{margin-top:26px;background:#192356;padding:18px 56px;display:flex;justify-content:space-between;align-items:center;color:#c9d1e8;font-size:12px}
+.rp .ft img{height:18px}
+.rp .pb{break-before:page;padding-top:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><img src="logo.png" alt="ProfiFP"></div>
+  <div class="hero">
+   <h1>Zhodnocení roku 2026 a plán na 2027</h1>
+   <div class="sub">Podklady pro úspěšný start nového roku</div>
+   <p class="intro">Díky, že si najdeš čas. Odpovědi mi pomůžou připravit se na naši schůzku a uvidět, kde se jako tým shodujeme v cílech a plánech. Piš upřímně a konkrétně, odpovědi vidím jen já.</p>
+   <div class="meta"><span>Zabere asi 15 až 20 minut</span><span>Rozepsané se ti průběžně ukládá</span><span>Na konci uvidíš vyhodnocení a pošleš mi ho e-mailem</span></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+   <button role="tab" id="t-form" aria-selected="true">Dotazník</button>
+   <button role="tab" id="t-sum" aria-selected="false">Přehled odpovědí</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <div id="dotaznik">
+  <div class="msg ok" id="m-ok"><h3>Odpovědi jsou uložené</h3><p id="m-ok-t">Děkuju! Uvidíme se na konzultaci. Pokud si na něco vzpomeneš, můžeš odpovědi upravit a uložit znovu.</p></div>
+  <div class="msg warn" id="m-warn"><h3>Odpovědi se nepodařilo uložit online</h3><p>Nic se neztratilo. Zkopíruj je tlačítkem níže a pošli mi je e-mailem nebo zprávou.</p><textarea id="copytext" readonly aria-label="Odpovědi ke zkopírování"></textarea><p style="margin-top:10px"><button class="pri" type="button" id="b-copy">Zkopírovat odpovědi</button> <span id="copied"></span></p></div>
+  <form id="f" novalidate></form>
+ </div>
+ <div id="vysledek" hidden></div>
+ <div id="rep" aria-hidden="true"></div>
+ <div id="prehled"></div>
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+ <div class="prog"><i><b id="pb"></b></i><small id="pt">Vyplněno 0 z 0 otázek</small></div>
+ <button class="pri" type="button" id="b-send">Vyhodnotit a odeslat</button>
+</div></div>
+
+<footer><div class="wrap"><img src="claim.png" alt="ProfiFP"><small>Miroslav Bartuška · roční konzultace 2026/2027</small></div></footer>
+
+<script>
+{
+const AREAS=["Osobní produkce","Týmová produkce","Získávání nových spolupracovníků","Zapracování nováčků","Proplacenost a kvalita smluv","Kariérní postup","Vedení týmu a porady","Vzdělávání a licence","Péče o klienty a servis","Doporučení od klientů","Soutěže a akce (300+)","Osobní disciplína a plánování času","Jiné"];
+const NEEDS=["Společné schůzky s klienty","Pomoc se získáváním nových spolupracovníků","Individuální konzultace","Produktová školení","Pomoc s vedením týmu","Motivace a soutěže","Nástroje a systém práce","Společné týmové akce","Jiné"];
+const POS=["R1","R2","R3","VR2","VR3","GST","BL","BD","RD","Jiná"];
+const MX=[["m_prod","Vlastní produkce"],["m_nabor","Noví spolupracovníci a zapracování"],["m_vedeni","Vedení lidí"],["m_kval","Kvalita a proplacenost"],["m_rozvoj","Osobní rozvoj"],["m_balance","Energie a rovnováha"]];
+const PARTS=[
+ {t:"O tobě",s:"Abych věděl, čí odpovědi čtu",q:[
+  {id:"jmeno",type:"text",l:"Jméno a příjmení",req:1},
+  {id:"pozice",type:"select",l:"Aktuální pozice",opts:POS,req:1}]},
+ {t:"Rok 2026",s:"Ohlédnutí za tím, co se povedlo a co ne",q:[
+  {id:"a_hodnoceni",type:"scale",n:10,l:"Jak celkově hodnotíš svůj rok 2026?",ends:["slabý","nejlepší rok"],req:1},
+  {id:"a_cil",type:"textarea",l:"Jaký byl tvůj hlavní cíl na rok 2026?",rows:2},
+  {id:"a_splnen",type:"radio",l:"Splnil(a) jsi ho?",opts:["Ano","Částečně","Ne"],req:1},
+  {id:"a_uspech",type:"multi",n:5,l:"5 věcí, které se ti v roce 2026 nejvíc povedly",h:"Konkrétně: čísla, lidé, momenty, na které jsi hrdý(á).",req:1},
+  {id:"a_nepovedlo",type:"multi",n:3,l:"3 věci, které se ti v roce 2026 nepovedly",h:"Bez obav, slouží to k tomu, abychom se v roce 2027 posunuli.",req:1},
+  {id:"a_darilo",type:"chips",opts:AREAS,max:3,l:"Ve kterých oblastech se ti nejvíc dařilo?",h:"Vyber nejvýš 3. Pomůže mi to najít shody v týmu."},
+  {id:"a_rezervy",type:"chips",opts:AREAS,max:3,l:"Kde vidíš největší rezervy?",h:"Vyber nejvýš 3."},
+  {id:"a_matice",type:"matrix",rows:MX,l:"Ohodnoť se v jednotlivých oblastech",h:"1 = výrazně pod očekáváním, 5 = výborné."},
+  {id:"a_brzdilo",type:"textarea",l:"Co tě v roce 2026 nejvíc brzdilo?"},
+  {id:"a_pomohlo",type:"textarea",l:"Co ti ode mě nebo z týmu nejvíc pomohlo?"},
+  {id:"a_poucenie",type:"textarea",l:"Co sis z roku 2026 nejvíc odnesl(a)? Co uděláš jinak?"}]},
+ {t:"Plán 2027",s:"Kam chceš dojít a co k tomu potřebuješ",q:[
+  {id:"b_cile",type:"multi",n:3,l:"3 hlavní cíle na rok 2027",h:"Co nejkonkrétněji, ideálně s číslem nebo termínem.",req:1},
+  {id:"b_proc",type:"textarea",l:"Proč jsou pro tebe tyhle cíle důležité? Co ti jejich splnění přinese?",h:"Osobně, rodině, finančně. Tohle je tvoje palivo na celý rok.",rows:2},
+  {id:"b_cisla",type:"nums",l:"Číselné cíle na rok 2027",h:"Celoroční hodnoty. Co nevíš, nech prázdné.",f:[["b_bj_os","Vlastní produkce (BJ)"],["b_bj_tym","Týmová produkce (BJ)"],["b_smlouvy","Počet smluv"],["b_nabor","Noví spolupracovníci"],["b_lide","Aktivních lidí v týmu na konci roku"]]},
+  {id:"b_priority",type:"chips",opts:AREAS,max:3,l:"Kterým oblastem dáš v roce 2027 nejvíc energie?",h:"Vyber 3 oblasti, ke kterým se tvoje cíle vztahují.",req:1},
+  {id:"b_podpora",type:"multi",n:3,l:"3 věci, kde nejvíc potřebuješ podporu a pomoc",h:"S čím ti můžu já nebo tým pomoct, aby se ti cíle splnily.",req:1},
+  {id:"b_potrebuji",type:"chips",opts:NEEDS,max:3,l:"Jakou formu podpory bys nejvíc ocenil(a)?",h:"Vyber nejvýš 3."},
+  {id:"b_kroky",type:"multi",n:3,l:"Čím konkrétně začneš v lednu až březnu?"},
+  {id:"b_zmena",type:"textarea",l:"Jednu věc, kterou bys v týmu zavedl(a) nebo změnil(a)",rows:2},
+  {id:"b_akce",type:"textarea",l:"Jakou akci, školení nebo soutěž bys chtěl(a) v roce 2027 zažít?",rows:2},
+  {id:"b_jistota",type:"scale",n:10,l:"Jak moc věříš, že svůj cíl na 2027 splníš?",ends:["vůbec","na sto procent"],req:1},
+  {id:"b_jistota_plus",type:"textarea",l:"Co by muselo nastat, aby tvoje jistota byla o 2 body vyšší?",rows:2},
+  {id:"poznamka",type:"textarea",l:"Prostor pro cokoli dalšího"}]}
+];
+const QS=PARTS.flatMap(p=>p.q);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+
+function field(q){
+ const H=q.h?`<p class="hint">${q.h}</p>`:"";
+ const E=`<div class="err">Prosím doplň.</div>`;
+ if(q.type=="text")return `<div class="q" data-q="${q.id}"><label for="${q.id}">${q.l}</label>${H}<input type="text" id="${q.id}" autocomplete="name">${E}</div>`;
+ if(q.type=="textarea")return `<div class="q" data-q="${q.id}"><label for="${q.id}">${q.l}</label>${H}<textarea id="${q.id}" rows="${q.rows||3}"></textarea>${E}</div>`;
+ if(q.type=="select")return `<div class="q" data-q="${q.id}"><label for="${q.id}">${q.l}</label>${H}<select id="${q.id}"><option value="">Vyber…</option>${q.opts.map(o=>`<option>${o}</option>`).join("")}</select><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiná, doplň slovy" placeholder="Jaká? Doplň slovy" hidden>${E}</div>`;
+ if(q.type=="scale")return `<div class="q" data-q="${q.id}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="scale" role="radiogroup" aria-labelledby="l-${q.id}">${Array.from({length:q.n},(_,i)=>`<label><input type="radio" name="${q.id}" id="${q.id}-${i+1}" value="${i+1}"><span>${i+1}</span></label>`).join("")}</div><div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div>${E}</div>`;
+ if(q.type=="radio")return `<div class="q" data-q="${q.id}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="opts" role="radiogroup" aria-labelledby="l-${q.id}">${q.opts.map((o,i)=>`<label><input type="radio" name="${q.id}" id="${q.id}-${i}" value="${o}"><span>${o}</span></label>`).join("")}</div>${E}</div>`;
+ if(q.type=="chips")return `<div class="q" data-q="${q.id}" data-max="${q.max}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="chips" role="group" aria-labelledby="l-${q.id}">${q.opts.map((o,i)=>`<label><input type="checkbox" name="${q.id}" id="${q.id}-${i}" value="${o}"><span>${o}</span></label>`).join("")}</div><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiné, doplň slovy" placeholder="Jiné: doplň slovy" hidden><div class="cnt" id="c-${q.id}">Vybráno 0 z ${q.max}</div>${E}</div>`;
+ if(q.type=="multi")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="stackf">${Array.from({length:q.n},(_,i)=>`<input type="text" id="${q.id}-${i+1}" aria-label="${q.l} ${i+1}" placeholder="${i+1}.">`).join("")}</div>${E}</div>`;
+ if(q.type=="nums")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="grid2">${q.f.map(([id,l])=>`<label><span class="sm">${l}</span><input type="number" inputmode="numeric" min="0" step="1" id="${id}"></label>`).join("")}</div></div>`;
+ if(q.type=="matrix")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="mx">${q.rows.map(([id,l])=>`<div class="row"><b id="l-${id}">${l}</b><div class="scale s5" role="radiogroup" aria-labelledby="l-${id}">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"><span>${v}</span></label>`).join("")}</div></div>`).join("")}</div></div>`;
+}
+$("f").innerHTML=PARTS.map(p=>`<section class="part"><div class="ph"><h2>${p.t}</h2><p>${p.s}</p></div>${p.q.map(field).join("")}</section>`).join("");
+
+const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||"";
+function collect(){
+ const d={};
+ for(const q of QS){
+  if(["text","textarea","select"].includes(q.type))d[q.id]=$(q.id).value.trim();
+  if(q.type=="select"||q.type=="chips")d[q.id+"_jine"]=$(q.id+"_jine").value.trim();
+  if(["text","textarea","select"].includes(q.type));
+  else if(q.type=="scale")d[q.id]=+radio(q.id)||null;
+  else if(q.type=="radio")d[q.id]=radio(q.id);
+  else if(q.type=="chips")d[q.id]=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e=>e.value);
+  else if(q.type=="multi")d[q.id]=Array.from({length:q.n},(_,i)=>$(`${q.id}-${i+1}`).value.trim());
+  else if(q.type=="nums")for(const[id]of q.f){const v=$(id).value;d[id]=v===""?null:+v}
+  else if(q.type=="matrix")for(const[id]of q.rows)d[id]=+radio(id)||null;
+ }
+ return d;
+}
+function fill(d){
+ for(const q of QS){
+  if((q.type=="select"||q.type=="chips")&&d[q.id+"_jine"])$(q.id+"_jine").value=d[q.id+"_jine"];
+  if(["text","textarea","select"].includes(q.type)){if(d[q.id]!=null)$(q.id).value=d[q.id]}
+  else if(q.type=="scale"||q.type=="radio"){const e=[...document.querySelectorAll(`input[name="${q.id}"]`)].find(e=>e.value==String(d[q.id]));if(e)e.checked=true}
+  else if(q.type=="chips")document.querySelectorAll(`input[name="${q.id}"]`).forEach(e=>e.checked=(d[q.id]||[]).includes(e.value));
+  else if(q.type=="multi")(d[q.id]||[]).forEach((v,i)=>{const e=$(`${q.id}-${i+1}`);if(e)e.value=v||""});
+  else if(q.type=="nums")for(const[id]of q.f){if(d[id]!=null)$(id).value=d[id]}
+  else if(q.type=="matrix")for(const[id]of q.rows){const e=$(`${id}-${d[id]}`);if(e)e.checked=true}
+ }
+ upd();
+}
+const filled=(q,d)=>{
+ const v=d[q.id];
+ if(q.type=="multi")return v.some(Boolean);
+ if(q.type=="chips")return v.length>0;
+ if(q.type=="nums")return q.f.some(([id])=>d[id]!=null);
+ if(q.type=="matrix")return q.rows.some(([id])=>d[id]);
+ return !!v;
+};
+function upd(){
+ const d=collect();let n=0;
+ for(const q of QS){if(filled(q,d))n++;
+  if(q.type=="chips"){const c=$("c-"+q.id);c.textContent=`Vybráno ${d[q.id].length} z ${q.max}`;c.classList.toggle("full",d[q.id].length>=q.max)}}
+ for(const q of QS)if(q.type=="select"||q.type=="chips"){const on=q.type=="select"?d[q.id]=="Jiná":d[q.id].includes("Jiné");$(q.id+"_jine").hidden=!on}
+ $("pb").style.width=(100*n/QS.length)+"%";$("pt").textContent=`Vyplněno ${n} z ${QS.length} otázek`;
+ return d;
+}
+const DK="dotaznik-2026-2027-koncept";
+$("f").addEventListener("change",e=>{
+ const t=e.target,box=t.closest("[data-max]");
+ if(box&&t.checked){const m=+box.dataset.max,ch=box.querySelectorAll("input:checked");if(ch.length>m){t.checked=false;const c=$("c-"+box.dataset.q);c.textContent=`Můžeš vybrat nejvýš ${m}. Nejdřív jednu odznač.`;return}}
+ t.closest(".q")?.classList.remove("bad");
+});
+$("f").addEventListener("input",e=>{e.target.closest(".q")?.classList.remove("bad");const d=upd();try{localStorage.setItem(DK,JSON.stringify(d))}catch(_){}});
+$("f").addEventListener("submit",e=>e.preventDefault());
+try{const s=localStorage.getItem(DK);if(s)fill(JSON.parse(s))}catch(_){}
+upd();
+
+function asText(d,plain){
+ const L=[];
+ for(const p of PARTS){L.push("== "+p.t+" ==");
+  for(const q of p.q){let v;
+   if(q.type=="nums")v=q.f.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+   else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+   else if(Array.isArray(d[q.id]))v=d[q.id].filter(Boolean).join(" | ");
+   else v=d[q.id]??"";
+   if(d[q.id+"_jine"])v+=" (jiné: "+d[q.id+"_jine"]+")";
+   L.push(q.l+": "+(v||"–"))}}
+ return L.join("\n")+(plain?"":"\n\n---DATA---\n"+JSON.stringify(d));
+}
+
+let db=null,uid=null,owner=false,dirty=false;
+$("f").addEventListener("input",()=>dirty=true,{once:true});
+
+const TO="miroslav.bartuska@gmail.com";
+const ol=a=>{a=(a||[]).filter(Boolean);return a.length?`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="empty">Nevyplněno</p>`};
+const tg=(a,j)=>{a=(a||[]).filter(x=>x&&x!="Jiné");if(j)a.push("Jiné: "+j);return a.length?`<div class="tags">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<p class="empty">Nevyplněno</p>`};
+const nf=x=>x==null?"–":Math.round(x).toLocaleString("cs-CZ");
+function buildRep(d){
+ const T=(a,j)=>{a=(a||[]).filter(x=>x&&x!="Jiné");if(j)a.push("Jiné: "+j);return a.length?`<div class="tg">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<p class="em">Nevyplněno</p>`};
+ const O=a=>{a=(a||[]).filter(Boolean);return a.length?`<ol>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p class="em">Nevyplněno</p>`};
+ const tx=(t,v)=>v?`<h4>${t}</h4><p class="tx">${esc(v)}</p>`:"";
+ $("rep").innerHTML=`<div class="rp" id="repi"><div class="hd"><img src="logo.png" alt=""><div><div class="kick">Zhodnocení 2026 a plán 2027</div><h1>${esc(d.jmeno)}</h1><div class="pos">${esc(d.pozice_jine||d.pozice)}</div></div></div>
+ <div class="in">
+  <div class="ks"><div class="k"><b>${d.a_hodnoceni??"–"}<small>/10</small></b><span>hodnocení roku 2026</span></div><div class="k"><b>${esc(d.a_splnen||"–")}</b><span>splněn hlavní cíl 2026</span></div><div class="k o"><b>${d.b_jistota??"–"}<small>/10</small></b><span>jistota splnění cílů 2027</span></div></div>
+  <h2>Rok 2026</h2>
+  ${d.a_cil?`<div class="g26"><span>Hlavní cíl roku 2026</span><p>${esc(d.a_cil)}</p>${d.a_splnen?`<b>${esc(d.a_splnen)}</b>`:""}</div>`:""}
+  <div class="cols"><div class="bx"><h3>Co se povedlo</h3>${O(d.a_uspech)}</div><div class="bx o"><h3>Co se nepovedlo</h3>${O(d.a_nepovedlo)}</div></div>
+  <div class="cols"><div><h4>Kde se dařilo</h4>${T(d.a_darilo,d.a_darilo_jine)}</div><div><h4>Největší rezervy</h4>${T(d.a_rezervy,d.a_rezervy_jine)}</div></div>
+  ${tx("Co nejvíc brzdilo",d.a_brzdilo)}${tx("Co nejvíc pomohlo",d.a_pomohlo)}${tx("Co si odnáším z roku 2026",d.a_poucenie)}
+ </div>
+ <div class="in pb">
+  <h2>Plán 2027</h2>
+  <div class="gl">${(d.b_cile||[]).filter(Boolean).map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join("")||`<p class="em">Nevyplněno</p>`}</div>${tx("Proč jsou pro mě tyhle cíle důležité",d.b_proc)}
+  <div class="ks n4"><div class="k"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="k"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="k"><b>${nf(d.b_nabor)}</b><span>noví spolupracovníci</span></div></div>
+  <h4>Priority 2027</h4>${T(d.b_priority,d.b_priority_jine)}
+  <div class="bx s"><h3>Kde potřebuji podporu</h3>${O(d.b_podpora)}${T(d.b_potrebuji,d.b_potrebuji_jine)}</div>
+  ${tx("Co by zvedlo mou jistotu o 2 body",d.b_jistota_plus)}${tx("Čím začnu v prvním čtvrtletí",(d.b_kroky||[]).filter(Boolean).join(" · "))}${tx("Co bych v týmu zavedl(a) nebo změnil(a)",d.b_zmena)}${tx("Akce a školení, které bych chtěl(a)",d.b_akce)}${tx("Poznámka",d.poznamka)}
+ </div>
+ <div class="ft"><img src="claim.png" alt=""><span>Podklady pro úspěšný start nového roku</span></div></div>`;
+}
+let libP=null;
+const lib=()=>libP??=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="html2pdf.bundle.min.js";x.onload=ok;x.onerror=ko;document.head.appendChild(x)});
+async function makePdf(d){
+ buildRep(d);await lib();await document.fonts.ready;
+ const name="Zhodnoceni-2026-plan-2027-"+String(d.jmeno||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-")+".pdf";
+ const w=html2pdf().set({margin:0,filename:name,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:794,x:0,y:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css"],avoid:[".bx",".gl div",".ks",".g26",".cols",".ft"]}}).from($("repi"));
+ return {w,name};
+}
+async function downloadPdf(d,btn){
+ const t=btn.textContent;btn.disabled=true;btn.textContent="Připravuji PDF…";
+ try{
+  const {w,name}=await makePdf(d);
+  const dl=self.claude?.use?await Promise.race([self.claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),3000))]):undefined;
+  if(dl){const blob=await w.outputPdf("blob");await dl.save({filename:name,data:blob})}
+  else if(self.claude?.use){$("s-note").textContent="Na téhle stránce prohlížeč stažení PDF nedovolil. Pošli mi odpovědi e-mailem a PDF ti připravím já.";throw 0}
+  else await w.save();
+  btn.textContent="PDF staženo";
+ }catch(e){console.warn(e);btn.textContent="PDF se nepodařilo stáhnout"}
+ btn.disabled=false;setTimeout(()=>btn.textContent=t,4000);
+}
+window.__makePdf=makePdf;
+function showResult(d,saved){
+ const subj="Zhodnocení 2026 a plán 2027 – "+(d.jmeno||"");
+ const body=asText(d,true);
+ const V=$("vysledek");
+ V.innerHTML=`<h2>Tvoje vyhodnocení</h2><p class="lead">Takhle vypadají tvoje odpovědi. Projdi si je a pošli mi je jedním kliknutím.</p>
+ <div class="send"><h3>Pošli mi odpovědi e-mailem</h3><p>Otevře se ti nový e-mail s vyplněnými odpověďmi, stačí ho jen odeslat.</p>
+  <div class="btns"><a class="g" id="s-gmail" target="_blank" rel="noopener">Odeslat přes Gmail</a><a class="m" id="s-mail">Odeslat v e-mailové aplikaci</a><button type="button" id="s-copy">Zkopírovat odpovědi</button><button type="button" id="s-pdf">Stáhnout PDF</button></div>
+  <small id="s-note">Když se e-mail neotevře, zkopíruj odpovědi a pošli je na <b>${esc(TO)}</b>.</small></div>
+ <div class="kpis"><div class="kpi"><b>${d.a_hodnoceni??"–"}<small style="font-size:16px"> /10</small></b><span>hodnocení roku 2026</span></div><div class="kpi"><b>${esc(d.a_splnen||"–")}</b><span>splněný hlavní cíl 2026</span></div><div class="kpi"><b>${d.b_jistota??"–"}<small style="font-size:16px"> /10</small></b><span>jistota splnění cílů 2027</span></div></div>
+ ${d.a_cil?`<div class="g26"><span>Hlavní cíl 2026</span><p>${esc(d.a_cil)}</p>${d.a_splnen?`<b>${esc(d.a_splnen)}</b>`:""}</div>`:""}
+ <div class="lists"><div class="card"><h3>Co se v roce 2026 povedlo</h3>${ol(d.a_uspech)}</div><div class="card o"><h3>Co se nepovedlo</h3>${ol(d.a_nepovedlo)}</div></div>
+ <div class="ph"><h2 style="font-size:28px">Plán 2027</h2></div>
+ <div class="gl">${(d.b_cile||[]).filter(Boolean).map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join("")}</div>
+ <div class="kpis"><div class="kpi"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_nabor)}</b><span>noví spolupracovníci</span></div></div>
+ <div class="lists"><div class="card"><h3>Priority 2027</h3>${tg(d.b_priority,d.b_priority_jine)}</div><div class="card o"><h3>Kde potřebuji podporu</h3>${ol(d.b_podpora)}${tg(d.b_potrebuji,d.b_potrebuji_jine)}</div></div>
+ <p class="back"><button class="sec" type="button" id="s-back">Upravit odpovědi</button></p>`;
+ $("s-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+ $("s-mail").href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+ $("s-copy").onclick=async()=>{const t="Předmět: "+subj+"\n\n"+body;try{await navigator.clipboard.writeText(t);$("s-note").innerHTML="Zkopírováno. Vlož to do e-mailu a pošli na <b>"+esc(TO)+"</b>."}catch(_){$("s-note").textContent="Kopírování prohlížeč nepovolil. Označ text odpovědí a zkopíruj ho ručně."}};
+ $("s-pdf").onclick=()=>downloadPdf(d,$("s-pdf"));
+ $("s-back").onclick=()=>{V.hidden=true;$("dotaznik").style.display="";$("bar").style.display="";scrollTo(0,0)};
+ $("dotaznik").style.display="none";$("bar").style.display="none";V.hidden=false;scrollTo(0,$("vysledek").offsetTop-10);
+}
+$("b-send").addEventListener("click",async()=>{
+ const d=collect();let first=null;
+ for(const q of QS)if(q.req&&!filled(q,d)){const el=document.querySelector(`[data-q="${q.id}"]`);el.classList.add("bad");first??=el}
+ if(first){first.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});return}
+ d.ts=new Date().toISOString();
+ $("m-ok").classList.remove("on");$("m-warn").classList.remove("on");
+ showResult(d);
+ if(db&&uid){try{await db.doc("odpovedi/"+uid).set(d)}catch(e){console.warn(e)}}
+});
+$("b-copy").addEventListener("click",async()=>{
+ const t=$("copytext");
+ try{await navigator.clipboard.writeText(t.value);$("copied").textContent="Zkopírováno."}
+ catch(_){t.select();$("copied").textContent="Označeno, zkopíruj Ctrl+C / Cmd+C."}
+});
+
+/* ---------- přehled pro vlastníka ---------- */
+let ANS=[];
+function tab(sum){
+ $("t-form").setAttribute("aria-selected",!sum);$("t-sum").setAttribute("aria-selected",sum);
+ $("vysledek").hidden=true;$("dotaznik").style.display=sum?"none":"";$("prehled").style.display=sum?"block":"none";$("bar").style.display=sum?"none":"";
+ if(sum)renderSum();
+}
+$("t-form").addEventListener("click",()=>tab(false));
+$("t-sum").addEventListener("click",()=>tab(true));
+
+const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+const f1=x=>x==null?"–":x.toLocaleString("cs-CZ",{maximumFractionDigits:1});
+const f0=x=>x==null?"–":Math.round(x).toLocaleString("cs-CZ");
+function bars(key,opts){
+ const rows=opts.map(o=>{const who=ANS.filter(a=>(a[key]||[]).includes(o)).map(a=>a.jmeno||"Bez jména");return{o,who}}).filter(r=>r.who.length).sort((a,b)=>b.who.length-a.who.length);
+ if(!rows.length)return `<p class="empty">Zatím bez odpovědí.</p>`;
+ const mx=rows[0].who.length;
+ return rows.map((r,i)=>`<div class="br${i<3&&r.who.length>1?" top3":""}"><div class="t">${esc(r.o)}</div><div class="w"><i style="width:${100*r.who.length/mx}%"></i><span class="who">${r.who.map(esc).join(", ")}</span></div><div class="n">${r.who.length}</div></div>`).join("");
+}
+function texts(id,multi){
+ const it=ANS.map(a=>({n:a.jmeno||"Bez jména",v:multi?(a[id]||[]).filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join("\n"):a[id]})).filter(x=>x.v);
+ return it.length?it.map(x=>`<div class="ans"><b>${esc(x.n)}</b>${esc(x.v).replace(/\n/g,"<br>")}</div>`).join(""):`<p class="empty">Zatím bez odpovědí.</p>`;
+}
+function renderSum(){
+ const P=$("prehled"),n=ANS.length;
+ const tools=`<div class="tools"><button class="sec" type="button" id="b-all">Zkopírovat všechny odpovědi</button><button class="sec" type="button" id="b-imp">Vložit odpovědi poslané e-mailem</button><span id="all-ok" style="align-self:center"></span></div>
+ <div class="card" id="imp" style="display:none"><h3>Vložit odpovědi</h3><p>Vlož celý text, který ti manažer poslal (včetně řádku ---DATA--- a za ním).</p><textarea id="imp-t" aria-label="Text odpovědí"></textarea><p style="margin-top:10px"><button class="pri" type="button" id="b-imp-ok">Uložit do přehledu</button> <span id="imp-m"></span></p></div>`;
+ if(!n){P.innerHTML=`<div class="ph"><h2>Přehled odpovědí</h2><p>Zatím nikdo neodeslal</p></div>${tools}<div class="card"><p class="empty">Jakmile manažeři dotazník odešlou, uvidíš tady shody v prioritách, cílech a plánech.</p></div>`;bindTools();return}
+ const mx=MX.map(([id,l])=>({l,v:avg(ANS.map(a=>a[id]))}));
+ const sp={};for(const a of ANS)if(a.a_splnen)sp[a.a_splnen]=(sp[a.a_splnen]||0)+1;
+ P.innerHTML=`<div class="ph"><h2>Přehled odpovědí</h2><p>${n} ${n==1?"odpověď":n<5?"odpovědi":"odpovědí"}</p></div>${tools}
+ <div class="kpis">
+  <div class="kpi"><b>${n}</b><span>odeslaných dotazníků</span></div>
+  <div class="kpi"><b>${f1(avg(ANS.map(a=>a.a_hodnoceni)))}</b><span>průměrné hodnocení roku 2026 (z 10)</span></div>
+  <div class="kpi"><b>${sp["Ano"]||0} / ${n}</b><span>splnilo hlavní cíl 2026 (částečně ${sp["Částečně"]||0})</span></div>
+  <div class="kpi"><b>${f1(avg(ANS.map(a=>a.b_jistota)))}</b><span>průměrná jistota splnění cíle 2027 (z 10)</span></div>
+ </div>
+ <div class="two"><div class="card"><h3>5 nejvíc povedených věcí 2026</h3>${texts("a_uspech",1)}</div><div class="card"><h3>3 věci, které se nepovedly</h3>${texts("a_nepovedlo",1)}</div></div>
+ <div class="two"><div class="card"><h3>3 hlavní cíle na 2027</h3>${texts("b_cile",1)}</div><div class="card"><h3>Kde potřebují podporu</h3>${texts("b_podpora",1)}</div></div>
+ <div class="card"><h3>Kde se shodujeme v prioritách na 2027</h3><p>Oranžově oblasti, které si vybralo nejvíc lidí. Pod každou kdo ji zvolil.</p>${bars("b_priority",AREAS)}</div>
+ <div class="two">
+  <div class="card"><h3>Co se v roce 2026 dařilo</h3><p>Silné stránky týmu podle manažerů.</p>${bars("a_darilo",AREAS)}</div>
+  <div class="card"><h3>Kde jsou rezervy</h3><p>Oblasti, kde manažeři vidí prostor zlepšit se.</p>${bars("a_rezervy",AREAS)}</div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>Jakou formu podpory chtějí</h3><p>Jak jim můžu nejlíp pomoct.</p>${bars("b_potrebuji",NEEDS)}</div>
+  <div class="card"><h3>Sebehodnocení 2026</h3><p>Průměr na škále 1 až 5.</p>${mx.map(m=>`<div class="br"><div class="t">${m.l}</div><div class="w"><i style="width:${m.v?20*m.v:0}%"></i></div><div class="n">${f1(m.v)}</div></div>`).join("")}</div>
+ </div>
+ <div class="card"><h3>Číselné cíle na 2027</h3><p>Týmové BJ se mezi vedoucími překrývají, proto je nesčítám.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Jméno</th><th>Pozice</th><th>Vlastní BJ</th><th>Týmové BJ</th><th>Smlouvy</th><th>Noví spolupr.</th><th>Lidí v týmu</th><th>Jistota</th></tr></thead><tbody>
+  ${ANS.map(a=>`<tr><td><b>${esc(a.jmeno)}</b></td><td>${esc(a.pozice_jine||a.pozice)}</td><td class="num">${f0(a.b_bj_os)}</td><td class="num">${f0(a.b_bj_tym)}</td><td class="num">${f0(a.b_smlouvy)}</td><td class="num">${f0(a.b_nabor)}</td><td class="num">${f0(a.b_lide)}</td><td class="num">${a.b_jistota??"–"}</td></tr>`).join("")}
+  <tr><td><b>Součet</b></td><td></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_bj_os||0),0))}</b></td><td class="num">–</td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_smlouvy||0),0))}</b></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_nabor||0),0))}</b></td><td></td><td></td></tr>
+  </tbody></table></div></div>
+ <details class="card"><summary>První kroky v 1. čtvrtletí</summary>${texts("b_kroky",1)}</details>
+ ${[["a_cil","Hlavní cíle na 2026"],["a_brzdilo","Co brzdilo"],["a_pomohlo","Co pomohlo"],["b_proc","Proč jsou cíle důležité"],["b_jistota_plus","Co by zvedlo jistotu o 2 body"],["a_poucenie","Co si odnesli z roku 2026"],["b_zmena","Co by v týmu změnili"],["b_akce","Přání na akce a školení"],["poznamka","Další poznámky"],["a_darilo_jine","Dařilo se: jiné"],["a_rezervy_jine","Rezervy: jiné"],["b_priority_jine","Priority 2027: jiné"],["b_potrebuji_jine","Forma podpory: jiné"]].map(([id,t])=>`<details class="card"><summary>${t}</summary>${texts(id)}</details>`).join("")}`;
+ bindTools();
+}
+function bindTools(){
+ $("b-all").onclick=async()=>{const t=ANS.map(a=>asText(a)).join("\n\n==========\n\n");try{await navigator.clipboard.writeText(t);$("all-ok").textContent="Zkopírováno."}catch(_){$("all-ok").textContent="Kopírování prohlížeč nepovolil."}};
+ $("b-imp").onclick=()=>{const c=$("imp");c.style.display=c.style.display=="none"?"block":"none"};
+ $("b-imp-ok").onclick=async()=>{
+  const s=$("imp-t").value,i=s.indexOf("---DATA---");let d;
+  try{d=JSON.parse(s.slice(i+10).trim());if(i<0||typeof d!="object")throw 0}catch(_){$("imp-m").textContent="V textu nevidím data. Zkontroluj, že je vložený celý.";return}
+  const id="email-"+(String(d.jmeno||"x").normalize("NFD").replace(/[^\w]/g,"").toLowerCase()||"x")+"-"+Date.now().toString(36);
+  try{await db.doc("odpovedi/"+id).set({...d,zdroj:"e-mail"});$("imp-m").textContent="Uloženo.";$("imp-t").value=""}catch(e){$("imp-m").textContent="Uložení se nepovedlo."}
+ };
+}
+
+/* ---------- připojení k databázi ---------- */
+(async()=>{
+ const C=window.claude;if(!C?.use)return;
+ let user;
+ try{[db,user]=await Promise.all([C.use("db"),C.use("user")])}catch(_){return}
+ if(!db||!user)return;
+ try{uid=await user.id()}catch(_){}
+ owner=(await user.isOwner?.().catch(()=>false))??false;
+ if(uid){try{const s=await db.doc("odpovedi/"+uid).get();if(s.exists&&!dirty){fill(s.data());$("b-send").textContent="Uložit změny";$("m-ok-t").textContent="Tvoje odpovědi jsou uložené. Můžeš je upravit a uložit znovu.";$("m-ok").classList.add("on")}}catch(_){}}
+ if(owner){
+  $("tabs").classList.add("on");
+  try{db.collection("odpovedi").onSnapshot(s=>{ANS=s.docs.map(x=>x.data()).sort((a,b)=>String(a.jmeno).localeCompare(String(b.jmeno),"cs"));$("t-sum").textContent=`Přehled odpovědí (${ANS.length})`;if($("prehled").style.display=="block")renderSum()},e=>console.warn(e))}catch(e){console.warn(e)}
+ }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
