@@ -122,6 +122,8 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18p
 .send a,.send button{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:10px;font:700 16px 'IBM Plex Sans';text-decoration:none;cursor:pointer;border:0}
 .send a.g{background:var(--or);color:#fff}
 .send a.m,.send button{background:#fff;color:#192356}
+.send [hidden]{display:none!important}
+.send #s-pdf.pri{background:var(--or);color:#fff}
 .send small{display:block;margin-top:12px;color:#c9d1e8;font-size:14px}
 .send small b{color:#fff;user-select:all}
 .g26{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--navy);border-radius:14px;padding:14px 18px;margin-bottom:14px;background:var(--card)}
@@ -186,7 +188,7 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18p
    <h1>Zhodnocení roku 2026 a plán na 2027</h1>
    <div class="sub">Podklady pro úspěšný start nového roku</div>
    <p class="intro">Díky, že si najdeš čas. Odpovědi ti pomůžou zhodnotit rok, udělat si plán a líp nastavit naši společnou spolupráci. Výstup ti zároveň může sloužit jako podklad pro další konzultace s tvými nadřízenými. Piš upřímně a konkrétně.</p>
-   <div class="meta"><span>Zabere asi 10 až 15 minut</span><span>Rozepsané se ti průběžně ukládá</span><span>Na konci uvidíš vyhodnocení a pošleš mi ho e-mailem</span></div>
+   <div class="meta"><span>Zabere asi 10 až 15 minut</span><span>Rozepsané se ti průběžně ukládá</span><span>Na konci uvidíš vyhodnocení a stáhneš si ho v PDF</span></div>
   </div>
   <nav class="tabs" id="tabs" role="tablist">
    <button role="tab" id="t-form" aria-selected="true">Dotazník</button>
@@ -323,6 +325,16 @@ $("f").addEventListener("submit",e=>e.preventDefault());
 try{const s=localStorage.getItem(DK);if(s)fill(JSON.parse(s))}catch(_){}
 upd();
 
+const fmt=(q,d)=>{let v;
+ if(q.type=="nums")v=q.f.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+ else if(q.type=="matrix")v=q.rows.map(([id,l])=>`${l}: ${d[id]??"–"}`).join("; ");
+ else if(q.type=="multi")v=(d[q.id]||[]).filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join("\n");
+ else if(Array.isArray(d[q.id]))v=d[q.id].filter(x=>x&&x!="Jiné").join(", ");
+ else v=d[q.id]??"";
+ if(d[q.id+"_jine"])v+=(v?", ":"")+"Jiné: "+d[q.id+"_jine"];
+ return String(v)};
+const rowsOf=d=>{const r=[];for(const q of QS){if(q.type=="nums")for(const[id,l]of q.f)r.push([l+" 2027",d[id]??""]);else if(q.type=="matrix")for(const[id,l]of q.rows)r.push(["Sebehodnocení: "+l,d[id]??""]);else r.push([q.l,fmt(q,d)])}return r};
+const SHEET_URL="";
 function asText(d,plain){
  const L=[];
  for(const p of PARTS){L.push("== "+p.t+" ==");
@@ -391,10 +403,11 @@ function showResult(d,saved){
  const subj="Zhodnocení 2026 a plán 2027 – "+(d.jmeno||"");
  const body=asText(d,true);
  const V=$("vysledek");
- V.innerHTML=`<h2>Tvoje vyhodnocení</h2><p class="lead">Takhle vypadají tvoje odpovědi. Projdi si je a pošli mi je jedním kliknutím.</p>
- <div class="send"><h3>Pošli mi odpovědi e-mailem</h3><p>Otevře se ti nový e-mail s vyplněnými odpověďmi, stačí ho jen odeslat.</p>
+ V.innerHTML=`<h2>Tvoje vyhodnocení</h2><p class="lead">Takhle vypadají tvoje odpovědi v kostce.</p>
+ ${SHEET_URL?`<div class="send"><h3 id="o-h">Odesílám odpovědi…</h3><p id="o-p">Chvilku strpení.</p>
+  <div class="btns"><button type="button" id="s-pdf" class="pri">Stáhnout PDF s vyhodnocením</button><button type="button" id="s-retry" hidden>Zkusit odeslat znovu</button></div></div>`:`<div class="send"><h3>Pošli mi odpovědi e-mailem</h3><p>Otevře se ti nový e-mail s vyplněnými odpověďmi, stačí ho jen odeslat.</p>
   <div class="btns"><a class="g" id="s-gmail" target="_blank" rel="noopener">Odeslat přes Gmail</a><a class="m" id="s-mail">Odeslat v e-mailové aplikaci</a><button type="button" id="s-copy">Zkopírovat odpovědi</button><button type="button" id="s-pdf">Stáhnout PDF</button></div>
-  <small id="s-note">Když se e-mail neotevře, zkopíruj odpovědi a pošli je na <b>${esc(TO)}</b>.</small></div>
+  <small id="s-note">Když se e-mail neotevře, zkopíruj odpovědi a pošli je na <b>${esc(TO)}</b>.</small></div>`}
  <div class="kpis"><div class="kpi"><b>${d.a_hodnoceni??"–"}<small style="font-size:16px"> /10</small></b><span>hodnocení roku 2026</span></div><div class="kpi"><b>${esc(d.a_splnen||"–")}</b><span>splněný hlavní cíl 2026</span></div><div class="kpi"><b>${d.b_jistota??"–"}<small style="font-size:16px"> /10</small></b><span>jistota splnění cílů 2027</span></div></div>
  ${d.a_cil?`<div class="g26"><span>Hlavní cíl 2026</span><p>${esc(d.a_cil)}</p>${d.a_splnen?`<b>${esc(d.a_splnen)}</b>`:""}</div>`:""}
  <div class="lists"><div class="card"><h3>Co se v roce 2026 povedlo</h3>${ol(d.a_uspech)}</div><div class="card o"><h3>Co se nepovedlo</h3>${ol(d.a_nepovedlo)}</div></div>
@@ -403,10 +416,21 @@ function showResult(d,saved){
  <div class="kpis"><div class="kpi"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="kpi"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="kpi"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>
  <div class="lists"><div class="card"><h3>Priority 2027</h3>${tg(d.b_priority,d.b_priority_jine)}</div><div class="card o"><h3>Kde potřebuji podporu</h3>${ol(d.b_podpora)}${tg(d.b_potrebuji,d.b_potrebuji_jine)}</div></div>
  <p class="back"><button class="sec" type="button" id="s-back">Upravit odpovědi</button></p>`;
- $("s-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
- $("s-mail").href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
- $("s-copy").onclick=async()=>{const t="Předmět: "+subj+"\n\n"+body;try{await navigator.clipboard.writeText(t);$("s-note").innerHTML="Zkopírováno. Vlož to do e-mailu a pošli na <b>"+esc(TO)+"</b>."}catch(_){$("s-note").textContent="Kopírování prohlížeč nepovolil. Označ text odpovědí a zkopíruj ho ručně."}};
  $("s-pdf").onclick=()=>downloadPdf(d,$("s-pdf"));
+ if(SHEET_URL){
+  const send=async()=>{
+   $("s-retry").hidden=true;$("o-h").textContent="Odesílám odpovědi…";$("o-p").textContent="Chvilku strpení.";
+   try{const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({subject:subj,text:body,rows:rowsOf(d)})});const j=await r.json();if(!j.ok)throw j.error;
+    $("o-h").textContent="Odesláno, děkuju!";$("o-p").textContent="Odpovědi jsou uložené a mám je. Stáhni si ještě PDF s vyhodnocením pro sebe.";
+    try{localStorage.setItem(DK+"-odeslano",d.ts)}catch(_){}
+   }catch(e){console.warn(e);$("o-h").textContent="Odeslání se nepovedlo";$("o-p").textContent="Zkontroluj připojení k internetu a zkus to znovu. Odpovědi se ti mezitím neztratí.";$("s-retry").hidden=false}
+  };
+  $("s-retry").onclick=send;send();
+ }else{
+  $("s-gmail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(TO)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  $("s-mail").href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  $("s-copy").onclick=async()=>{const t="Předmět: "+subj+"\n\n"+body;try{await navigator.clipboard.writeText(t);$("s-note").innerHTML="Zkopírováno. Vlož to do e-mailu a pošli na <b>"+esc(TO)+"</b>."}catch(_){$("s-note").textContent="Kopírování prohlížeč nepovolil. Označ text odpovědí a zkopíruj ho ručně."}};
+ }
  $("s-back").onclick=()=>{V.hidden=true;$("dotaznik").style.display="";$("bar").style.display="";scrollTo(0,0)};
  $("dotaznik").style.display="none";$("bar").style.display="none";V.hidden=false;scrollTo(0,$("vysledek").offsetTop-10);
 }
