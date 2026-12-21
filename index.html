@@ -56,6 +56,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .chips span,.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:15px}
 .chips input:checked+span,.opts input:checked+span{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
 .jine{margin-top:10px}
+.gh{font-weight:700;color:var(--blue);font-size:14px;margin:12px 0 6px}
+.q[hidden]{display:none}
 .cnt{font-size:13px;color:var(--mute);margin-top:8px}
 .cnt.full{color:var(--or);font-weight:600}
 .mx{display:grid;gap:10px}
@@ -241,6 +243,11 @@ const AREAS=["Osobní produkce","Týmová produkce","Získávání nových spolu
 const NEEDS=["Společné schůzky s klienty","Pomoc se získáváním nových spolupracovníků","Individuální konzultace","Produktová školení","Pomoc s vedením týmu","Motivace a soutěže","Nástroje a systém práce","Společné týmové akce","Jiné"];
 const POS=["R1","R2","R3","VR2","VR3","GST","BL","BD","RD","Jiná"];
 const MX=[["m_prod","Vlastní produkce"],["m_nabor","Noví spolupracovníci a zapracování"],["m_vedeni","Vedení lidí"],["m_kval","Kvalita a proplacenost"],["m_rozvoj","Osobní rozvoj"],["m_balance","Energie a rovnováha"]];
+const G_PROD=["Výběr klientů (Hub / tabulka) a příjem","Doporučení","Poradce 2.0","Servisový konec roku","A → P do 3 dnů","Dlouhodobá péče a reinvestice daňových úlev (DIP)","ŽP „zdarma“ s investicí","Spoření pro děti 3k od babičky","Celé rodiny","Výtěžnost (Finreport)","Navyšování smluv"];
+const G_R=["Bonifikace OVB pro R","Marketing","První certifikace do 2 měsíců","Big call a příprava","Poradce 2.0","Všechny certifikace","Semináře na podporu","Využívání současného systému","Počet smluv u klienta"];
+const G_TYM=["Časová osa a plán","Víc reprezentantů na akcích","Být mezi lidmi","Doporučení na MA od klientů","Rekapitulace procesu zapracování","Semináře o kariéře a týmu","Noví spolupracovníci z řad klientů"];
+const C_AREAS=[["Zvýšení produktivity",G_PROD,"c_prod"],["Výkon na R",G_R,"c_r"],["Noví lidé do týmu",G_TYM,"c_tym"]];
+const C_PLAN=[...C_AREAS.flatMap(([a,g])=>g.map(x=>a+": "+x)),"Jiné"];
 const PARTS=[
  {t:"O tobě",s:"Abych věděl, čí odpovědi čtu",q:[
   {id:"jmeno",type:"text",l:"Jméno a příjmení",req:1},
@@ -257,6 +264,13 @@ const PARTS=[
   {id:"a_brzdilo",type:"textarea",l:"Co tě v roce 2026 nejvíc brzdilo?"},
   {id:"a_pomohlo",type:"textarea",l:"Co ti ode mě nebo z týmu nejvíc pomohlo?"},
   {id:"a_poucenie",type:"textarea",l:"Co sis z roku 2026 nejvíc odnesl(a)? Co uděláš jinak?"}]},
+ {t:"Nárůst o 40 %",s:"Od září pracujeme na produktivitě (20 %), výkonu na R (10 %) a nových lidech do týmu (10 %)",q:[
+  {id:"c_hodnoceni",type:"scale",n:10,l:"Jak hodnotíš 4. čtvrtletí 2026 (říjen až prosinec)?",ends:["slabé","výborné"],req:1},
+  {id:"c_rust",type:"radio",l:"Vyrostl(a) jsi ve 4. čtvrtletí?",opts:["Ano, výrazně","Ano, mírně","Zatím ne"],req:1},
+  {id:"c_oblasti",type:"chips",opts:[...C_AREAS.map(a=>a[0]),"Jiné"],max:4,l:"Ve které oblasti jsi vyrostl(a)?",h:"Vyber všechny, kde se ti dařilo.",dep:["c_rust",["Ano, výrazně","Ano, mírně"]]},
+  ...C_AREAS.map(([a,g,id])=>({id,type:"chips",opts:[...g,"Jiné"],max:4,l:a+": na čem jsi růst postavil(a)?",h:"Vyber nejvýš 4 kroky.",dep:["c_oblasti",[a]]})),
+  {id:"c_plan",type:"chips",groups:C_AREAS,opts:C_PLAN,max:3,l:"Na čem teď plánuješ nejvíc pracovat?",h:"Vyber 3 kroky, kterým se budeš v příštích měsících věnovat nejvíc.",req:1},
+  {id:"c_plan_txt",type:"textarea",l:"Jak konkrétně na nich budeš pracovat?",rows:2}]},
  {t:"Plán 2027",s:"Kam chceš dojít a co k tomu potřebuješ",q:[
   {id:"b_cile",type:"multi",n:3,l:"3 hlavní cíle na rok 2027",h:"Co nejkonkrétněji, ideálně s číslem nebo termínem.",req:1},
   {id:"b_proc",type:"textarea",l:"Proč jsou pro tebe tyhle cíle důležité? Co ti jejich splnění přinese?",h:"Osobně, rodině, finančně. Tohle je tvoje palivo na celý rok.",rows:2},
@@ -283,6 +297,7 @@ function field(q){
  if(q.type=="select")return `<div class="q" data-q="${q.id}"><label for="${q.id}">${q.l}</label>${H}<select id="${q.id}"><option value="">Vyber…</option>${q.opts.map(o=>`<option>${o}</option>`).join("")}</select><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiná, doplň slovy" placeholder="Jaká? Doplň slovy" hidden>${E}</div>`;
  if(q.type=="scale")return `<div class="q" data-q="${q.id}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="scale" role="radiogroup" aria-labelledby="l-${q.id}">${Array.from({length:q.n},(_,i)=>`<label><input type="radio" name="${q.id}" id="${q.id}-${i+1}" value="${i+1}"><span>${i+1}</span></label>`).join("")}</div><div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div>${E}</div>`;
  if(q.type=="radio")return `<div class="q" data-q="${q.id}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="opts" role="radiogroup" aria-labelledby="l-${q.id}">${q.opts.map((o,i)=>`<label><input type="radio" name="${q.id}" id="${q.id}-${i}" value="${o}"><span>${o}</span></label>`).join("")}</div>${E}</div>`;
+ if(q.type=="chips"&&q.groups)return `<div class="q" data-q="${q.id}" data-max="${q.max}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}${q.groups.map(([a,g])=>`<div class="gh">${a}</div><div class="chips" role="group" aria-label="${a}">${g.map(x=>{const i=q.opts.indexOf(a+": "+x);return `<label><input type="checkbox" name="${q.id}" id="${q.id}-${i}" value="${a}: ${x}"><span>${x}</span></label>`}).join("")}</div>`).join("")}<div class="gh">Něco jiného</div><div class="chips"><label><input type="checkbox" name="${q.id}" id="${q.id}-${q.opts.length-1}" value="Jiné"><span>Jiné</span></label></div><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiné, doplň slovy" placeholder="Jiné: doplň slovy" hidden><div class="cnt" id="c-${q.id}">Vybráno 0 z ${q.max}</div>${E}</div>`;
  if(q.type=="chips")return `<div class="q" data-q="${q.id}" data-max="${q.max}"><div class="lab" id="l-${q.id}">${q.l}</div>${H}<div class="chips" role="group" aria-labelledby="l-${q.id}">${q.opts.map((o,i)=>`<label><input type="checkbox" name="${q.id}" id="${q.id}-${i}" value="${o}"><span>${o}</span></label>`).join("")}</div><input type="text" class="jine" id="${q.id}_jine" aria-label="${q.l}: jiné, doplň slovy" placeholder="Jiné: doplň slovy" hidden><div class="cnt" id="c-${q.id}">Vybráno 0 z ${q.max}</div>${E}</div>`;
  if(q.type=="multi")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="stackf">${Array.from({length:q.n},(_,i)=>`<input type="text" id="${q.id}-${i+1}" aria-label="${q.l} ${i+1}" placeholder="${i+1}.">`).join("")}</div>${E}</div>`;
  if(q.type=="nums")return `<div class="q" data-q="${q.id}"><div class="lab">${q.l}</div>${H}<div class="grid2">${q.f.map(([id,l])=>`<label><span class="sm">${l}</span><input type="number" inputmode="numeric" min="0" step="1" id="${id}"></label>`).join("")}</div></div>`;
@@ -304,6 +319,8 @@ function collect(){
   else if(q.type=="nums")for(const[id]of q.f){const v=$(id).value;d[id]=v===""?null:+v}
   else if(q.type=="matrix")for(const[id]of q.rows)d[id]=+radio(id)||null;
  }
+ for(const q of QS)if(q.dep){const [k,vals]=q.dep,v=d[k],on=Array.isArray(v)?v.some(x=>vals.includes(x)):vals.includes(v);
+  const el=document.querySelector(`[data-q="${q.id}"]`);if(el)el.hidden=!on;if(!on){d[q.id]=[];d[q.id+"_jine"]=""}}
  return d;
 }
 function fill(d){
@@ -328,10 +345,10 @@ const filled=(q,d)=>{
 };
 function upd(){
  const d=collect();let n=0;
- for(const q of QS){if(filled(q,d))n++;
+ let tot=0;for(const q of QS){if(!document.querySelector(`[data-q="${q.id}"]`)?.hidden)tot++;if(filled(q,d))n++;
   if(q.type=="chips"){const c=$("c-"+q.id);c.textContent=`Vybráno ${d[q.id].length} z ${q.max}`;c.classList.toggle("full",d[q.id].length>=q.max)}}
  for(const q of QS)if(q.type=="select"||q.type=="chips"){const on=q.type=="select"?d[q.id]=="Jiná":d[q.id].includes("Jiné");$(q.id+"_jine").hidden=!on}
- $("pb").style.width=(100*n/QS.length)+"%";$("pt").textContent=`Vyplněno ${n} z ${QS.length} otázek`;
+ $("pb").style.width=(100*Math.min(n,tot)/tot)+"%";$("pt").textContent=`Vyplněno ${Math.min(n,tot)} z ${tot} otázek`;
  return d;
 }
 const DK="dotaznik-2026-2027-koncept";
@@ -391,6 +408,11 @@ function repBlocks(d){
  box("Co se nepovedlo",d.a_nepovedlo,"o");
  B.push(`<div class="cols"><div><h4>Kde se dařilo</h4>${T(d.a_darilo,d.a_darilo_jine)}</div><div><h4>Největší rezervy</h4>${T(d.a_rezervy,d.a_rezervy_jine)}</div></div>`);
  tx("Co nejvíc brzdilo",d.a_brzdilo);tx("Co nejvíc pomohlo",d.a_pomohlo);tx("Co si odnáším z roku 2026",d.a_poucenie);
+ B.push(`<h2 class="mt">4. čtvrtletí a nárůst o 40 %</h2><div class="ks"><div class="k"><b>${d.c_hodnoceni??"–"}<small>/10</small></b><span>hodnocení 4. čtvrtletí 2026</span></div><div class="k" style="grid-column:span 2"><b>${esc(d.c_rust||"–")}</b><span>růst ve 4. čtvrtletí</span></div></div>`);
+ if((d.c_oblasti||[]).length)B.push(`<h4>Kde jsem vyrostl(a)</h4>${T(d.c_oblasti,d.c_oblasti_jine)}`);
+ for(const [a,,id] of C_AREAS)if((d[id]||[]).length)B.push(`<h4>${a}: na čem jsem růst postavil(a)</h4>${T(d[id],d[id+"_jine"])}`);
+ B.push(`<div class="sp"></div>`);
+ box("Na čem teď budu nejvíc pracovat",(d.c_plan||[]).filter(x=>x!="Jiné").concat(d.c_plan_jine?["Jiné: "+d.c_plan_jine]:[]),"s",d.c_plan_txt?`<p class="tx" style="margin-top:8px">${esc(d.c_plan_txt)}</p>`:"");
  const g=(d.b_cile||[]).filter(Boolean);
  B.push(`<h2 class="mt">Plán 2027</h2>`+(g.length?`<div class="gl"><div><i>1</i>${esc(g[0])}</div></div>`:E));
  g.slice(1).forEach((x,i)=>B.push(`<div class="gl"><div><i>${i+2}</i>${esc(x)}</div></div>`));
@@ -455,6 +477,9 @@ function showResult(d,saved){
  <div class="kpis"><div class="kpi"><b>${d.a_hodnoceni??"–"}<small style="font-size:16px"> /10</small></b><span>hodnocení roku 2026</span></div><div class="kpi"><b>${esc(d.a_splnen||"–")}</b><span>splněný hlavní cíl 2026</span></div><div class="kpi"><b>${d.b_jistota??"–"}<small style="font-size:16px"> /10</small></b><span>jistota splnění cílů 2027</span></div></div>
  ${d.a_cil?`<div class="g26"><span>Hlavní cíl 2026</span><p>${esc(d.a_cil)}</p>${d.a_splnen?`<b>${esc(d.a_splnen)}</b>`:""}</div>`:""}
  <div class="lists"><div class="card"><h3>Co se v roce 2026 povedlo</h3>${ol(d.a_uspech)}</div><div class="card o"><h3>Co se nepovedlo</h3>${ol(d.a_nepovedlo)}</div></div>
+ <div class="ph"><h2 style="font-size:28px">4. čtvrtletí a nárůst o 40 %</h2></div>
+ <div class="kpis"><div class="kpi"><b>${d.c_hodnoceni??"–"}<small style="font-size:16px"> /10</small></b><span>hodnocení 4. čtvrtletí</span></div><div class="kpi"><b>${esc(d.c_rust||"–")}</b><span>růst ve 4. čtvrtletí</span></div></div>
+ <div class="lists"><div class="card"><h3>Kde jsem vyrostl(a) a na čem</h3>${(d.c_oblasti||[]).length?tg(d.c_oblasti,d.c_oblasti_jine)+C_AREAS.filter(([,,id])=>(d[id]||[]).length).map(([a,,id])=>`<p style="margin:12px 0 6px;font-weight:600">${a}</p>${tg(d[id],d[id+"_jine"])}`).join(""):`<p class="empty">Bez vybraných oblastí</p>`}</div><div class="card o"><h3>Na čem teď budu nejvíc pracovat</h3>${tg(d.c_plan,d.c_plan_jine)}${d.c_plan_txt?`<p style="margin:10px 0 0">${esc(d.c_plan_txt)}</p>`:""}</div></div>
  <div class="ph"><h2 style="font-size:28px">Plán 2027</h2></div>
  <div class="gl">${(d.b_cile||[]).filter(Boolean).map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join("")}</div>
  <div class="kpis"><div class="kpi"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="kpi"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="kpi"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>
@@ -532,6 +557,8 @@ function renderSum(){
  </div>
  <div class="two"><div class="card"><h3>5 nejvíc povedených věcí 2026</h3>${texts("a_uspech",1)}</div><div class="card"><h3>3 věci, které se nepovedly</h3>${texts("a_nepovedlo",1)}</div></div>
  <div class="two"><div class="card"><h3>3 hlavní cíle na 2027</h3>${texts("b_cile",1)}</div><div class="card"><h3>Kde potřebují podporu</h3>${texts("b_podpora",1)}</div></div>
+ <div class="two"><div class="card"><h3>Kde ve 4. čtvrtletí rostli</h3><p>Průměrné hodnocení 4. čtvrtletí: ${f1(avg(ANS.map(a=>a.c_hodnoceni)))} z 10.</p>${bars("c_oblasti",[...C_AREAS.map(a=>a[0]),"Jiné"])}</div><div class="card"><h3>Na čem teď chtějí nejvíc pracovat</h3><p>Kroky k nárůstu o 40 %, které si vybrali.</p>${bars("c_plan",C_PLAN)}</div></div>
+ ${C_AREAS.map(([a,g,id])=>`<details class="card"><summary>${a}: na čem postavili růst</summary>${bars(id,[...g,"Jiné"])}</details>`).join("")}
  <div class="card"><h3>Kde se shodujeme v prioritách na 2027</h3><p>Oranžově oblasti, které si vybralo nejvíc lidí. Pod každou kdo ji zvolil.</p>${bars("b_priority",AREAS)}</div>
  <div class="two">
   <div class="card"><h3>Co se v roce 2026 dařilo</h3><p>Silné stránky týmu podle manažerů.</p>${bars("a_darilo",AREAS)}</div>
