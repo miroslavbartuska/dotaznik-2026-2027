@@ -334,7 +334,7 @@ const fmt=(q,d)=>{let v;
  if(d[q.id+"_jine"])v+=(v?", ":"")+"Jiné: "+d[q.id+"_jine"];
  return String(v)};
 const rowsOf=d=>{const r=[];for(const q of QS){if(q.type=="nums")for(const[id,l]of q.f)r.push([l+" 2027",d[id]??""]);else if(q.type=="matrix")for(const[id,l]of q.rows)r.push(["Sebehodnocení: "+l,d[id]??""]);else r.push([q.l,fmt(q,d)])}return r};
-const SHEET_URL="";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzyugQzrUa7SPNrdqXLdYzoK3HChY8jbtQDW2aBeLzajQjEt3gXwWZM-JRrkr_OdIWfRQ/exec";
 function asText(d,plain){
  const L=[];
  for(const p of PARTS){L.push("== "+p.t+" ==");
