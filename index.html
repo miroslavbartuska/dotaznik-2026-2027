@@ -67,6 +67,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(10,20,60,.08);z-index:5}
 .bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
 .prog{flex:1;min-width:140px}
+@media(max-width:600px){.bar .wrap{gap:8px}.prog{flex-basis:100%}.bar button{flex:1;padding:10px 8px;font-size:15px}}
 .prog i{display:block;height:8px;border-radius:9px;background:var(--chip);overflow:hidden}
 .prog i b{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 .prog small{color:var(--mute);font-size:13px}
@@ -232,6 +233,7 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18p
 
 <div class="bar" id="bar"><div class="wrap">
  <div class="prog"><i><b id="pb"></b></i><small id="pt">Vyplněno 0 z 0 otázek</small></div>
+ <button class="sec" type="button" id="b-clear">Vymazat odpovědi</button>
  <button class="pri" type="button" id="b-send">Vyhodnotit a odeslat</button>
 </div></div>
 
@@ -359,6 +361,15 @@ $("f").addEventListener("change",e=>{
 });
 $("f").addEventListener("input",e=>{e.target.closest(".q")?.classList.remove("bad");const d=upd();try{localStorage.setItem(DK,JSON.stringify(d))}catch(_){}});
 $("f").addEventListener("submit",e=>e.preventDefault());
+let clrT=null;
+$("b-clear").addEventListener("click",()=>{
+ const b=$("b-clear");
+ if(!clrT){b.textContent="Opravdu vymazat vše?";b.style.background="#C8323A";b.style.color="#fff";clrT=setTimeout(()=>{clrT=null;b.textContent="Vymazat odpovědi";b.style.background="";b.style.color=""},4000);return}
+ clearTimeout(clrT);clrT=null;
+ $("f").reset();document.querySelectorAll(".q.bad").forEach(e=>e.classList.remove("bad"));
+ try{localStorage.removeItem(DK)}catch(_){}
+ upd();b.textContent="Vymazáno";b.style.background="";b.style.color="";setTimeout(()=>b.textContent="Vymazat odpovědi",2500);scrollTo(0,0);
+});
 try{const s=localStorage.getItem(DK);if(s)fill(JSON.parse(s))}catch(_){}
 upd();
 
