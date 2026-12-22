@@ -151,7 +151,7 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18p
 .rp .pos{margin-top:8px;display:inline-block;background:#E07B2C;color:#fff;font-weight:700;padding:3px 14px;border-radius:99px;font-size:13px}
 .rp .in{padding:26px 56px 10px}
 .rp .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
-.rp .ks.n5{grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 0}
+.rp .ks.n5{grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
 .rp .k{border:1px solid #dfe3ee;border-radius:14px;padding:12px 16px}
 .rp .k b{display:block;font-size:28px;color:#1B2A5E;line-height:1.15}.rp .ks.n5 .k b{font-size:19px}.rp .ks.n5 .k{padding:10px 12px}
 .rp .k small{font-size:14px;color:#9AA3B2;margin-left:3px}
@@ -274,7 +274,7 @@ const PARTS=[
  {t:"Plán 2027",s:"Kam chceš dojít a co k tomu potřebuješ",q:[
   {id:"b_cile",type:"multi",n:3,l:"3 hlavní cíle na rok 2027",h:"Co nejkonkrétněji, ideálně s číslem nebo termínem.",req:1},
   {id:"b_proc",type:"textarea",l:"Proč jsou pro tebe tyhle cíle důležité? Co ti jejich splnění přinese?",h:"Osobně, rodině, finančně. Tohle je tvoje palivo na celý rok.",rows:2},
-  {id:"b_cisla",type:"nums",l:"Číselné cíle na rok 2027",h:"Celoroční hodnoty. Co nevíš, nech prázdné.",f:[["b_bj_os","Vlastní produkce (BJ)"],["b_bj_tym","Týmová produkce (BJ)"],["b_smlouvy","Počet smluv"],["b_nabor","Registrace nových spolupracovníků"],["b_lide","Aktivních spolupracovníků v týmu na konci roku"]]},
+  {id:"b_cisla",type:"nums",l:"Číselné cíle na rok 2027",h:"Celoroční hodnoty. Co nevíš, nech prázdné.",f:[["b_prijem","Finanční cíl: roční příjem (Kč)"],["b_bj_os","Vlastní produkce (BJ)"],["b_bj_tym","Týmová produkce (BJ)"],["b_smlouvy","Počet smluv"],["b_nabor","Registrace nových spolupracovníků"],["b_lide","Aktivních spolupracovníků v týmu na konci roku"]]},
   {id:"b_priority",type:"chips",opts:AREAS,max:3,l:"Kterým oblastem dáš v roce 2027 nejvíc energie?",h:"Vyber 3 oblasti, ke kterým se tvoje cíle vztahují.",req:1},
   {id:"b_podpora",type:"multi",n:3,l:"3 věci, kde nejvíc potřebuješ podporu a pomoc",h:"S čím ti můžu já nebo tým pomoct, aby se ti cíle splnily.",req:1},
   {id:"b_potrebuji",type:"chips",opts:NEEDS,max:3,l:"Jakou formu podpory bys nejvíc ocenil(a)?",h:"Vyber nejvýš 3."},
@@ -417,7 +417,7 @@ function repBlocks(d){
  B.push(`<h2 class="mt">Plán 2027</h2>`+(g.length?`<div class="gl"><div><i>1</i>${esc(g[0])}</div></div>`:E));
  g.slice(1).forEach((x,i)=>B.push(`<div class="gl"><div><i>${i+2}</i>${esc(x)}</div></div>`));
  tx("Proč jsou pro mě tyhle cíle důležité",d.b_proc);
- B.push(`<div class="ks n5"><div class="k"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="k"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="k"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="k"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="k"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>`);
+ B.push(`<div class="ks n5"><div class="k o"><b>${d.b_prijem!=null?nf(d.b_prijem)+" Kč":"–"}</b><span>finanční cíl: roční příjem</span></div><div class="k"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="k"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="k"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="k"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="k"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>`);
  B.push(`<h4>Priority 2027</h4>${T(d.b_priority,d.b_priority_jine)}`);
  B.push(`<div class="sp"></div>`);
  box("Kde potřebuji podporu",d.b_podpora,"s",(d.b_potrebuji||[]).length||d.b_potrebuji_jine?T(d.b_potrebuji,d.b_potrebuji_jine):"");
@@ -482,7 +482,7 @@ function showResult(d,saved){
  <div class="lists"><div class="card"><h3>Kde jsem vyrostl(a) a na čem</h3>${(d.c_oblasti||[]).length?tg(d.c_oblasti,d.c_oblasti_jine)+C_AREAS.filter(([,,id])=>(d[id]||[]).length).map(([a,,id])=>`<p style="margin:12px 0 6px;font-weight:600">${a}</p>${tg(d[id],d[id+"_jine"])}`).join(""):`<p class="empty">Bez vybraných oblastí</p>`}</div><div class="card o"><h3>Na čem teď budu nejvíc pracovat</h3>${tg(d.c_plan,d.c_plan_jine)}${d.c_plan_txt?`<p style="margin:10px 0 0">${esc(d.c_plan_txt)}</p>`:""}</div></div>
  <div class="ph"><h2 style="font-size:28px">Plán 2027</h2></div>
  <div class="gl">${(d.b_cile||[]).filter(Boolean).map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join("")}</div>
- <div class="kpis"><div class="kpi"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="kpi"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="kpi"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>
+ <div class="kpis"><div class="kpi"><b>${d.b_prijem!=null?nf(d.b_prijem)+" Kč":"–"}</b><span>finanční cíl: roční příjem</span></div><div class="kpi"><b>${nf(d.b_bj_os)}</b><span>vlastní produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_bj_tym)}</b><span>týmová produkce (BJ)</span></div><div class="kpi"><b>${nf(d.b_smlouvy)}</b><span>počet smluv</span></div><div class="kpi"><b>${nf(d.b_nabor)}</b><span>registrace nových spolupracovníků</span></div><div class="kpi"><b>${nf(d.b_lide)}</b><span>aktivních spolupracovníků na konci roku</span></div></div>
  <div class="lists"><div class="card"><h3>Priority 2027</h3>${tg(d.b_priority,d.b_priority_jine)}</div><div class="card o"><h3>Kde potřebuji podporu</h3>${ol(d.b_podpora)}${tg(d.b_potrebuji,d.b_potrebuji_jine)}</div></div>
  <p class="back"><button class="sec" type="button" id="s-back">Upravit odpovědi</button></p>`;
  $("s-pdf").onclick=()=>downloadPdf(d,$("s-pdf"));
@@ -569,9 +569,9 @@ function renderSum(){
   <div class="card"><h3>Sebehodnocení 2026</h3><p>Průměr na škále 1 až 5, odpovědi 0 (neřešil jsem to) se nepočítají.</p>${mx.map(m=>`<div class="br"><div class="t">${m.l}</div><div class="w"><i style="width:${m.v?20*m.v:0}%"></i></div><div class="n">${f1(m.v)}</div></div>`).join("")}</div>
  </div>
  <div class="card"><h3>Číselné cíle na 2027</h3><p>Týmové BJ se mezi vedoucími překrývají, proto je nesčítám.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Jméno</th><th>Pozice</th><th>Vlastní BJ</th><th>Týmové BJ</th><th>Smlouvy</th><th>Noví spolupr.</th><th>Lidí v týmu</th><th>Jistota</th></tr></thead><tbody>
-  ${ANS.map(a=>`<tr><td><b>${esc(a.jmeno)}</b></td><td>${esc(a.pozice_jine||a.pozice)}</td><td class="num">${f0(a.b_bj_os)}</td><td class="num">${f0(a.b_bj_tym)}</td><td class="num">${f0(a.b_smlouvy)}</td><td class="num">${f0(a.b_nabor)}</td><td class="num">${f0(a.b_lide)}</td><td class="num">${a.b_jistota??"–"}</td></tr>`).join("")}
-  <tr><td><b>Součet</b></td><td></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_bj_os||0),0))}</b></td><td class="num">–</td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_smlouvy||0),0))}</b></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_nabor||0),0))}</b></td><td></td><td></td></tr>
+  <div class="scroll"><table class="stack"><thead><tr><th>Jméno</th><th>Pozice</th><th>Finanční cíl (Kč)</th><th>Vlastní BJ</th><th>Týmové BJ</th><th>Smlouvy</th><th>Noví spolupr.</th><th>Lidí v týmu</th><th>Jistota</th></tr></thead><tbody>
+  ${ANS.map(a=>`<tr><td><b>${esc(a.jmeno)}</b></td><td>${esc(a.pozice_jine||a.pozice)}</td><td class="num">${f0(a.b_prijem)}</td><td class="num">${f0(a.b_bj_os)}</td><td class="num">${f0(a.b_bj_tym)}</td><td class="num">${f0(a.b_smlouvy)}</td><td class="num">${f0(a.b_nabor)}</td><td class="num">${f0(a.b_lide)}</td><td class="num">${a.b_jistota??"–"}</td></tr>`).join("")}
+  <tr><td><b>Součet</b></td><td></td><td></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_bj_os||0),0))}</b></td><td class="num">–</td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_smlouvy||0),0))}</b></td><td class="num"><b>${f0(ANS.reduce((s,a)=>s+(a.b_nabor||0),0))}</b></td><td></td><td></td></tr>
   </tbody></table></div></div>
  <details class="card"><summary>První kroky v 1. čtvrtletí</summary>${texts("b_kroky",1)}</details>
  ${[["a_cil","Hlavní cíle na 2026"],["a_brzdilo","Co brzdilo"],["a_pomohlo","Co pomohlo"],["b_proc","Proč jsou cíle důležité"],["b_jistota_plus","Co by zvedlo jistotu o 2 body"],["a_poucenie","Co si odnesli z roku 2026"],["b_zmena","Co by v týmu změnili"],["b_akce","Přání na akce a školení"],["poznamka","Další poznámky"],["a_darilo_jine","Dařilo se: jiné"],["a_rezervy_jine","Rezervy: jiné"],["b_priority_jine","Priority 2027: jiné"],["b_potrebuji_jine","Forma podpory: jiné"]].map(([id,t])=>`<details class="card"><summary>${t}</summary>${texts(id)}</details>`).join("")}`;
