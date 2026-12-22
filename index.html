@@ -174,6 +174,7 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--h);font-size:18p
 .rp .gl{display:grid;gap:10px}
 .rp .gl div{display:flex;gap:16px;align-items:center;background:#192356;color:#fff;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:600}
 .rp .gl i{font-style:normal;font-weight:700;font-size:24px;color:#E07B2C;width:26px;text-align:center}
+.rp .mxr{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.rp .mxr div{display:flex;align-items:center;gap:10px;font-size:13px}.rp .mxr span{flex:1}.rp .mxr em{display:flex;gap:3px}.rp .mxr i{width:12px;height:12px;border-radius:3px;background:#E4F0FA}.rp .mxr i.on{background:#3D97D3}.rp .mxr b{width:68px;text-align:right;font-size:12px;color:#1B2A5E}
 .rp .tx{margin:0}.rp .em{color:#9AA3B2;font-style:italic;margin:0}
 .rp .ft{margin-top:26px;background:#192356;padding:18px 56px;display:flex;justify-content:space-between;align-items:center;color:#c9d1e8;font-size:12px}
 .rp .ft img{height:18px}
@@ -418,6 +419,7 @@ function repBlocks(d){
  B.push(`<div class="sp"></div>`);
  box("Co se nepovedlo",d.a_nepovedlo,"o");
  B.push(`<div class="cols"><div><h4>Kde se dařilo</h4>${T(d.a_darilo,d.a_darilo_jine)}</div><div><h4>Největší rezervy</h4>${T(d.a_rezervy,d.a_rezervy_jine)}</div></div>`);
+ if(MX.some(([id])=>d[id]!=null))B.push(`<h4>Sebehodnocení v oblastech</h4><div class="mxr">${MX.map(([id,l])=>{const v=d[id];return `<div><span>${l}</span><em>${[1,2,3,4,5].map(i=>`<i class="${v&&i<=v?"on":""}"></i>`).join("")}</em><b>${v==null?"–":v===0?"neřešil(a)":v+" / 5"}</b></div>`}).join("")}</div>`);
  tx("Co nejvíc brzdilo",d.a_brzdilo);tx("Co nejvíc pomohlo",d.a_pomohlo);tx("Co si odnáším z roku 2026",d.a_poucenie);
  B.push(`<h2 class="mt">4. čtvrtletí a nárůst o 40 %</h2><div class="ks"><div class="k"><b>${d.c_hodnoceni??"–"}<small>/10</small></b><span>hodnocení 4. čtvrtletí 2026</span></div><div class="k" style="grid-column:span 2"><b>${esc(d.c_rust||"–")}</b><span>růst ve 4. čtvrtletí</span></div></div>`);
  if((d.c_oblasti||[]).length)B.push(`<h4>Kde jsem vyrostl(a)</h4>${T(d.c_oblasti,d.c_oblasti_jine)}`);
