@@ -457,7 +457,7 @@ async function makePdf(d){
  const pages=buildPages(d);
  await Promise.all([...$("rep").querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
  const name="Zhodnoceni-2026-plan-2027-"+String(d.jmeno||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-")+".pdf";
- const opt={margin:0,filename:name,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:794},jsPDF:{unit:"px",format:[794,1123],orientation:"portrait",hotfixes:["px_scaling"]},pagebreak:{mode:[]}};
+ const opt={margin:0,filename:name,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"px",format:[794,1123],orientation:"portrait",hotfixes:["px_scaling"]},pagebreak:{mode:[]}};
  let w=html2pdf().set(opt).from(pages[0]).toPdf();
  for(const p of pages.slice(1))w=w.get("pdf").then(pdf=>pdf.addPage()).from(p).toContainer().toCanvas().toPdf();
  return {w,name};
